@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Landing Screen */
+        .landing {
+            text-align: center;
+            color: white;
+            max-width: 400px;
+            padding: 2rem;
+        }
+
+        .landing h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1rem;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            min-height: 1.2em;
+        }
+
+        /* Celebration Screen */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            z-index: 1000;
+        }
+
+        /* Balloons - FULL SCREEN COVERAGE */
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 55px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto;
+            cursor: default;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 30px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        /* 30+ BALLOONS WITH FULL SCREEN COVERAGE */
+        .balloon:nth-child(1) { left: 5%; background: #ff6b6b; animation-delay: 0s; }
+        .balloon:nth-child(2) { left: 8%; background: #4ecdc4; animation-delay: 0.3s; }
+        .balloon:nth-child(3) { left: 12%; background: #45b7d1; animation-delay: 0.6s; }
+        .balloon:nth-child(4) { left: 16%; background: #f9ca24; animation-delay: 0.1s; }
+        .balloon:nth-child(5) { left: 20%; background: #6c5ce7; animation-delay: 0.9s; }
+        .balloon:nth-child(6) { left: 24%; background: #fd79a8; animation-delay: 0.4s; }
+        .balloon:nth-child(7) { left: 28%; background: #00b894; animation-delay: 1.2s; }
+        .balloon:nth-child(8) { left: 32%; background: #e17055; animation-delay: 0.7s; }
+        .balloon:nth-child(9) { left: 36%; background: #74b9ff; animation-delay: 0.2s; }
+        .balloon:nth-child(10) { left: 40%; background: #a29bfe; animation-delay: 1.0s; }
+        .balloon:nth-child(11) { left: 44%; background: #fdcb6e; animation-delay: 0.5s; }
+        .balloon:nth-child(12) { left: 48%; background: #00cec9; animation-delay: 1.3s; }
+        .balloon:nth-child(13) { left: 52%; background: #55a3ff; animation-delay: 0.8s; }
+        .balloon:nth-child(14) { left: 56%; background: #ff7675; animation-delay: 0.3s; }
+        .balloon:nth-child(15) { left: 60%; background: #fd79a8; animation-delay: 1.1s; }
+        .balloon:nth-child(16) { left: 64%; background: #6c5ce7; animation-delay: 0.6s; }
+        .balloon:nth-child(17) { left: 68%; background: #f9ca24; animation-delay: 1.4s; }
+        .balloon:nth-child(18) { left: 72%; background: #45b7d1; animation-delay: 0.9s; }
+        .balloon:nth-child(19) { left: 76%; background: #4ecdc4; animation-delay: 0.4s; }
+        .balloon:nth-child(20) { left: 80%; background: #ff6b6b; animation-delay: 1.2s; }
+        .balloon:nth-child(21) { left: 84%; background: #00b894; animation-delay: 0.7s; }
+        .balloon:nth-child(22) { left: 88%; background: #e17055; animation-delay: 1.0s; }
+        .balloon:nth-child(23) { left: 92%; background: #74b9ff; animation-delay: 0.2s; }
+        .balloon:nth-child(24) { left: 4%; background: #a29bfe; animation-delay: 1.5s; }
+        .balloon:nth-child(25) { left: 15%; background: #fdcb6e; animation-delay: 0.5s; }
+        .balloon:nth-child(26) { left: 25%; background: #00cec9; animation-delay: 1.1s; }
+        .balloon:nth-child(27) { left: 35%; background: #55a3ff; animation-delay: 0.8s; }
+        .balloon:nth-child(28) { left: 45%; background: #ff7675; animation-delay: 0.3s; }
+        .balloon:nth-child(29) { left: 55%; background: #fd79a8; animation-delay: 1.3s; }
+        .balloon:nth-child(30) { left: 65%; background: #6c5ce7; animation-delay: 0.6s; }
+
+        @keyframes float {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.8); 
+                opacity: 0.7;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-120px) rotate(720deg) scale(1.2); 
+                opacity: 0;
+            }
+        }
+
+        .balloon {
+            animation: float 7s infinite ease-in-out;
+        }
+
+        /* Wishes */
+        .wishes {
+            position: relative;
+            z-index: 10;
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            min-height: 100px;
+        }
+
+        .wish {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .wish.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Play Button */
+        .play-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        .play-btn.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Download Screen */
+        .download-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1001;
+            text-align: center;
+            color: white;
+        }
+
+        .download-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #45b7d1;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .landing h1 { font-size: 2rem; }
+            .wish { font-size: 1.4rem; }
+            .play-btn { font-size: 1.3rem; padding: 1.2rem 2.5rem; }
+            .download-message { font-size: 1.2rem; }
+            .balloon { width: 35px; height: 48px; }
+        }
+
+        /* Hide scrollbars */
+        ::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div class="landing" id="landing">
+        <h1>🎉 Секретный код 🎉</h1>
+
+        <div class="error" id="errorMsg"></div>
+        <input type="password" class="code-input" id="codeInput" 
+               placeholder="Введи секретное слово..." 
+               autocomplete="off"
+               aria-label="Введите секретный код">
+    </div>
+
+    <!-- Celebration Screen -->
+    <div class="celebration" id="celebration">
+        <div class="balloons" id="balloons"></div>
+        <div class="wishes" id="wishes"></div>
+        <button class="play-btn" id="playBtn" aria-label="Получить видео">
+            🎁 Получить твой сюрприз!
+        </button>
+    </div>
+
+    <!-- Download Screen -->
+    <div class="download-screen" id="downloadScreen">
+        <div class="download-message">
+            🎉 Твой персональный сюрприз готов! 🎂<br><br>
+            Подарок твой возьми пожалуйста!
+        </div>
+        <div class="video-actions">
+            <button class="action-btn" id="downloadBtn">🎁 Получить подарок</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CODE_WORD = 'Pinju38';
+        const YANDEX_DISK_FOLDER = 'https://disk.yandex.ru/d/cG2wXEjtihIiCA';
+        const WISHES = [
+            'С Днём Рождения, Полина!)) 🎂',
+            'Ты просто...😁😁)))! 🌟',
+            'Пусть все мечты сбываются! ✨',
+            'Любви, счастья и улыбок! 💕',
+            'Просто звезда в небе! ⭐'
+        ];
+
+        // Elements
+        const landing = document.getElementById('landing');
+        const celebration = document.getElementById('celebration');
+        const downloadScreen = document.getElementById('downloadScreen');
+        const codeInput = document.getElementById('codeInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const balloonsContainer = document.getElementById('balloons');
+        const wishesContainer = document.getElementById('wishes');
+        const playBtn = document.getElementById('playBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        // 1. Code verification
+        codeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                verifyCode();
+            }
+        });
+
+        codeInput.addEventListener('input', () => {
+            errorMsg.textContent = '';
+            codeInput.style.borderColor = '';
+        });
+
+        function verifyCode() {
+            const input = codeInput.value.trim();
+            if (input === CODE_WORD) {
+                showCelebration();
+            } else {
+                errorMsg.textContent = '❌ Неверный код! Попробуй ещё раз.';
+                codeInput.value = '';
+                codeInput.focus();
+                codeInput.style.borderColor = '#ff6b6b';
+            }
+        }
+
+        // 2. Show celebration screen with 30+ balloons
+        function showCelebration() {
+            landing.style.display = 'none';
+            celebration.style.display = 'flex';
+            
+            // Create 30 balloons covering entire screen
+            createBalloons();
+            
+            // Show wishes sequentially
+            showWishesSequentially();
+        }
+
+        function createBalloons() {
+            for (let i = 0; i < 30; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+
+        function showWishesSequentially() {
+            wishesContainer.innerHTML = '';
+            
+            WISHES.forEach((wish, index) => {
+                const wishEl = document.createElement('div');
+                wishEl.className = 'wish';
+                wishEl.textContent = wish;
+                wishesContainer.appendChild(wishEl);
+                
+                setTimeout(() => {
+                    wishEl.classList.add('show');
+                }, index * 800);
+            });
+            
+            // Show play button after last wish
+            setTimeout(() => {
+                playBtn.classList.add('show');
+            }, WISHES.length * 800 + 500);
+        }
+
+        // 3. Go to download screen
+        playBtn.addEventListener('click', () => {
+            celebration.style.display = 'none';
+            downloadScreen.style.display = 'flex';
+        });
+
+        // 4. Download only
+        downloadBtn.addEventListener('click', () => {
+            window.open('https://disk.yandex.ru/d/cG2wXEjtihIiCA', '_blank');
+            setTimeout(() => {
+                alert('🎉 Отлично! Подарок откроется в новой вкладке.\n\nНажми кнопку "Скачать всё" и наслаждайся сюрпризом! 💝');
+            }, 500);
+        });
+
+        // Accessibility: focus management
+        codeInput.focus();
+    </script>
+</body>
+</html>
